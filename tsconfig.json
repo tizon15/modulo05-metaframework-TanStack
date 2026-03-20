@@ -12,10 +12,10 @@
     "skipLibCheck": true,
     "esModuleInterop": true,
     "strictNullChecks": true,
-    "baseUrl": "./src/",
+    "baseUrl": "old/src",
     "paths": {
       "#*": ["*"]
     }
   },
-  "include": ["./src/**/*", "config/test/config.d.ts"]
+  "include": ["old/src/**/*", "config/test/config.d.ts"]
 }
