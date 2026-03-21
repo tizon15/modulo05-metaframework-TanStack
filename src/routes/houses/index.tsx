@@ -1,14 +1,12 @@
 import { api, HouseList, mapHouseListFromApiToVm } from '#pods/house-list';
 import { createFileRoute } from '@tanstack/react-router';
-interface Props {
+//TODO:
+/* interface Props {
   searchParams: {
     q?: string;
   };
-}
+} */
 export const Route = createFileRoute('/houses/')({
-  head: () => ({
-    meta: [{ title: 'Casas Rurales' }],
-  }),
   loader: () => api.getHouseList(),
   component: RouteComponent,
 });
