@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Outlet, createRootRoute } from '@tanstack/react-router';
+import { Outlet, createRootRoute, redirect } from '@tanstack/react-router';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import { routeConstants } from '#core/constants';
 import { Link } from '@tanstack/react-router';
@@ -25,8 +25,9 @@ function RootComponent(props: Props) {
           <h3>Inicio</h3>
         </Link>
       </nav>
-      <main className={classes.main}>{children}</main>
-      <Outlet />
+      <main className={classes.main}>
+        <Outlet />
+      </main>
       <TanStackRouterDevtools />
     </React.Fragment>
   );
