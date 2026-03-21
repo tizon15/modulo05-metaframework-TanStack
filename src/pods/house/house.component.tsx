@@ -7,6 +7,7 @@ import * as viewModel from './house.vm';
 import classes from './house.module.css';
 import { mapHouseFromVmToApi } from './house.mappers';
 import { Link } from '@tanstack/react-router';
+import { Image } from '@unpic/react';
 
 interface Props {
   house: viewModel.House;
@@ -34,7 +35,7 @@ export const House: React.FC<Props> = (props) => {
       <div className={classes.root}>
         <h2 className={classes.name}>{house.name}</h2>
         <h2 className={classes.price}>{house.price}€/noche</h2>
-        <img
+        <Image
           key={house.id}
           className={classes.image}
           alt={house.name}

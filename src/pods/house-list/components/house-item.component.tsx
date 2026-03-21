@@ -4,6 +4,7 @@ import React from 'react';
 import { House } from '../house-list.vm';
 import classes from './house-item.module.css';
 import '#routes/material-icons.css';
+import { Image } from '@unpic/react';
 
 interface Props {
   house: House;
@@ -28,12 +29,12 @@ export const HouseItem: React.FC<Props> = (props) => {
         )}
         <span>{house.name}</span>
       </h2>
-      <img
+      <Image
         className={classes.image}
         src={house.image}
         alt={house.name}
-        height={200}
         width={350}
+        height={200}
       />
     </Link>
   );
