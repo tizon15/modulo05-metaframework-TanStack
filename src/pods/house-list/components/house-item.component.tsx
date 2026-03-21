@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import React from 'react';
-import { House } from '../house-list.vm';
+import { House } from '#pods/house-list/house-list.vm';
 import classes from './house-item.module.css';
 import { Image } from '@unpic/react';
 

@@ -3,7 +3,7 @@ import { api } from '#pods/house';
 import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/houses/$id')({
-  loader: ({ params }) => api.getHouse(params.id),
+  loader: ({ params }) => api.getHouse({ data: { id: params.id } }),
   head: ({ loaderData }) => ({
     meta: [{ title: `Casas Rural - ${loaderData?.name}` }],
   }),

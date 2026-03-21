@@ -1,22 +1,22 @@
 import { ENV } from '#core/constants';
 import { House } from './house.api-model';
-
+import { createServerFn } from '@tanstack/react-start';
 const url = `${ENV.BASE_API_URL}/houses`;
 
-export const getHouse = async (
-  id: string,
-  options?: RequestInit
-): Promise<House> => {
-  return await fetch(`${url}/${id}`, options).then((response) =>
-    response.json()
+export const getHouse = createServerFn()
+  .inputValidator((data: { id: string }) => data)
+  .handler(
+    async ({ data }): Promise<House> =>
+      await fetch(`${url}/${data.id}`).then((response) => response.json())
   );
-};
 
-export const bookHouse = async (house: House): Promise<boolean> => {
-  await fetch(`${url}/${house.id}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(house),
+export const bookHouse = createServerFn({ method: 'POST' })
+  .inputValidator((house: House) => house)
+  .handler(async ({ data }): Promise<boolean> => {
+    await fetch(`${url}/${data.id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    return true;
   });
-  return true;
-};

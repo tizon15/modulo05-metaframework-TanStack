@@ -1,5 +1,7 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
-
+import classes from '../layout.module.css';
+import { Link } from '@tanstack/react-router';
+import { Image } from '@unpic/react';
 export const Route = createFileRoute('/houses')({
   component: RouteComponent,
 });
@@ -7,7 +9,18 @@ export const Route = createFileRoute('/houses')({
 function RouteComponent() {
   return (
     <>
-      <Outlet />
+      <nav className={classes.nav}>
+        <Link to={'/houses'} className={classes.link}>
+          <Image src="/home-logo.png" alt="logo" width={32} height={23} />
+          <h1 className={classes.title}>Casas Rurales</h1>
+        </Link>
+        <Link to={'/houses'} className={classes.link}>
+          <h3>Inicio</h3>
+        </Link>
+      </nav>
+      <div className={classes.content}>
+        <Outlet />
+      </div>
     </>
   );
 }

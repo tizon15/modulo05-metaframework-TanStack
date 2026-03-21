@@ -56,16 +56,7 @@ function RootComponent(props: Props) {
         <HeadContent />
       </head>
       <body>
-        <nav className={classes.nav}>
-          <Link to={'/houses'} className={classes.link}>
-            <Image src="/home-logo.png" alt="logo" width={32} height={23} />
-            <h1 className={classes.title}>Casas Rurales</h1>
-          </Link>
-          <Link to={'/houses'} className={classes.link}>
-            <h3>Inicio</h3>
-          </Link>
-        </nav>
-        <main className={classes.main}>{children}</main>
+        <main>{children}</main>
         <TanStackRouterDevtools />
         <Scripts />
       </body>
