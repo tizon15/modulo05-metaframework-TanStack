@@ -16,4 +16,10 @@ export default defineConfig({
       localsConvention: 'camelCase',
     },
   },
+  envPrefix: 'PUBLIC_',
+  server: {
+    proxy: {
+      '/api': 'http://localhost:3001',
+    },
+  },
 });

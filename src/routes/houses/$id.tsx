@@ -1,9 +1,16 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { House, mapHouseFromApiToVm } from '#pods/house';
+import { api } from '#pods/house';
+import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/houses/$id')({
+  loader: ({ params }) => api.getHouse(params.id),
+  head: ({ loaderData }) => ({
+    meta: [{ title: `Casas Rural - ${loaderData?.name}` }],
+  }),
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
-  return <div>Hello "/house-list/$id"!</div>
+  const house = Route.useLoaderData();
+  return <House house={mapHouseFromApiToVm(house)} />;
 }

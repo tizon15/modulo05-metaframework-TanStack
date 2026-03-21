@@ -9,21 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as HousesRouteRouteImport } from './routes/houses/route'
 import { Route as HousesIndexRouteImport } from './routes/houses/index'
 import { Route as HousesIdRouteImport } from './routes/houses/$id'
 
-const HousesIndexRoute = HousesIndexRouteImport.update({
-  id: '/houses/',
-  path: '/houses/',
+const HousesRouteRoute = HousesRouteRouteImport.update({
+  id: '/houses',
+  path: '/houses',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HousesIndexRoute = HousesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => HousesRouteRoute,
+} as any)
 const HousesIdRoute = HousesIdRouteImport.update({
-  id: '/houses/$id',
-  path: '/houses/$id',
-  getParentRoute: () => rootRouteImport,
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => HousesRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/houses': typeof HousesRouteRouteWithChildren
   '/houses/$id': typeof HousesIdRoute
   '/houses/': typeof HousesIndexRoute
 }
@@ -33,44 +40,64 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/houses': typeof HousesRouteRouteWithChildren
   '/houses/$id': typeof HousesIdRoute
   '/houses/': typeof HousesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/houses/$id' | '/houses/'
+  fullPaths: '/houses' | '/houses/$id' | '/houses/'
   fileRoutesByTo: FileRoutesByTo
   to: '/houses/$id' | '/houses'
-  id: '__root__' | '/houses/$id' | '/houses/'
+  id: '__root__' | '/houses' | '/houses/$id' | '/houses/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  HousesIdRoute: typeof HousesIdRoute
-  HousesIndexRoute: typeof HousesIndexRoute
+  HousesRouteRoute: typeof HousesRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/houses': {
+      id: '/houses'
+      path: '/houses'
+      fullPath: '/houses'
+      preLoaderRoute: typeof HousesRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/houses/': {
       id: '/houses/'
-      path: '/houses'
+      path: '/'
       fullPath: '/houses/'
       preLoaderRoute: typeof HousesIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof HousesRouteRoute
     }
     '/houses/$id': {
       id: '/houses/$id'
-      path: '/houses/$id'
+      path: '/$id'
       fullPath: '/houses/$id'
       preLoaderRoute: typeof HousesIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof HousesRouteRoute
     }
   }
 }
 
-const rootRouteChildren: RootRouteChildren = {
+interface HousesRouteRouteChildren {
+  HousesIdRoute: typeof HousesIdRoute
+  HousesIndexRoute: typeof HousesIndexRoute
+}
+
+const HousesRouteRouteChildren: HousesRouteRouteChildren = {
   HousesIdRoute: HousesIdRoute,
   HousesIndexRoute: HousesIndexRoute,
+}
+
+const HousesRouteRouteWithChildren = HousesRouteRoute._addFileChildren(
+  HousesRouteRouteChildren,
+)
+
+const rootRouteChildren: RootRouteChildren = {
+  HousesRouteRoute: HousesRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

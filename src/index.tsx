@@ -1,7 +1,7 @@
 import { RouterProvider, createRouter } from '@tanstack/react-router';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-
+import './routes/layout.module.css';
 import { routeTree } from './routeTree.gen';
 const router = createRouter({
   routeTree,
