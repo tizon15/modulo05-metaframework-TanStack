@@ -22,7 +22,7 @@ export const House: React.FC<Props> = (props) => {
         isBooked: !house.isBooked,
       });
       await api.bookHouse({ data: apiHouse });
-      router.navigate({ to: '/houses' });
+      router.navigate({ to: '/houses', search: { filter: '' } });
     } catch (error) {
       console.error({ error });
     }

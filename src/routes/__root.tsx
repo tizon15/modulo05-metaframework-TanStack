@@ -41,7 +41,9 @@ export const Route = createRootRoute({
   notFoundComponent: () => (
     <div>
       <h2>404 - Página no encontrada</h2>
-      <Link to="/houses">Volver al inicio</Link>
+      <Link to="/houses" search={{ filter: '' }}>
+        Volver al inicio
+      </Link>
     </div>
   ),
 });

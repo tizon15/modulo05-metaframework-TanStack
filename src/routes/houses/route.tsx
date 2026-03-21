@@ -10,11 +10,11 @@ function RouteComponent() {
   return (
     <>
       <nav className={classes.nav}>
-        <Link to={'/houses'} className={classes.link}>
+        <Link to={'/houses'} className={classes.link} search={{ filter: '' }}>
           <Image src="/home-logo.png" alt="logo" width={32} height={23} />
           <h1 className={classes.title}>Casas Rurales</h1>
         </Link>
-        <Link to={'/houses'} className={classes.link}>
+        <Link to={'/houses'} search={{ filter: '' }} className={classes.link}>
           <h3>Inicio</h3>
         </Link>
       </nav>

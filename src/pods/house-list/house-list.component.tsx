@@ -3,7 +3,7 @@ import React from 'react';
 import classes from './house-list.module.css';
 import { House } from './house-list.vm';
 import { HouseItem } from './components';
-import { useRouter, useSearch } from '@tanstack/react-router';
+import { useNavigate, useSearch } from '@tanstack/react-router';
 
 interface Props {
   houseList: House[];
@@ -11,40 +11,38 @@ interface Props {
 
 export const HouseList: React.FC<Props> = (props) => {
   const { houseList } = props;
-  /*   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const router = useRouter();
+  const navigate = useNavigate({ from: '/houses' });
+  const { filter } = useSearch({ from: '/houses/' });
 
-  const currentSearch = searchParams.get('q') ?? '';
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const query = formData.get('filter')?.toString() ?? '';
 
-  const handleSubmit = (formData: FormData) => {
-    const query = formData.get('q')?.toString() ?? '';
-    const params = new URLSearchParams(searchParams.toString());
+    navigate({
+      search: (prev) => ({ ...prev, filter: query }),
+    });
+  };
 
-    if (query) {
-      params.set('q', query);
-    } else {
-      params.delete('q');
-    }
-
-    router.push(`${pathname}?${params.toString()}`); */
-  //};
+  const filteredList = houseList.filter((house) =>
+    house.name.toLowerCase().includes(filter.toLowerCase())
+  );
   return (
     <>
-      {/* <form action={handleSubmit} className={classes.searchForm}>
+      <form onSubmit={handleSubmit} className={classes.searchForm}>
         <input
           type="text"
-          name="q"
-          placeholder="Search by name or location"
-          defaultValue={currentSearch}
+          name="filter"
+          placeholder="Search by name"
+          defaultValue={filter}
           className={classes.searchInput}
         />
         <button type="submit" className={classes.searchButton}>
           Search
         </button>
-      </form>{' '} */}
+      </form>
       <ul className={classes.root}>
-        {houseList.map((house) => (
+        {filteredList.map((house) => (
           <li key={house.id}>
             <HouseItem house={house} />
           </li>

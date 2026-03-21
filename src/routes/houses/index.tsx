@@ -7,6 +7,9 @@ import { createFileRoute } from '@tanstack/react-router';
   };
 } */
 export const Route = createFileRoute('/houses/')({
+  validateSearch: (search: Record<string, unknown>) => ({
+    filter: (search.filter as string) ?? '',
+  }),
   loader: () => api.getHouseList(),
   component: RouteComponent,
 });
