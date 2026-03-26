@@ -26,6 +26,9 @@ El proyecto tiene dos partes **api-server** que es el directorio con los datos m
 
 Lo primero que hay que hacer una vez descargado el proyecto y accedido a su carpeta, es instalar las dependencias. Para ello usaremos el gestor de dependencias **pnpm** usando el comando `pnpm install`
 
+Como el proyecto requiere de un fichero con variables de entorno hay que crear un fichero en la raiz llamado `.env.local` y añadir dentro las siguiente variables de entorno `BASE_API_URL=http://localhost:3001/api`
+`PUBLIC_BASE_PICTURES_URL=http://localhost:3001` `IMAGES_DOMAIN=localhost`
+
 Una vez tengamos instaladas las depencias tanto en el la raiz como en el directorio api-server arrancaremos nuestro proyecto con `pnpm start`. Este comando en paralelo arrancará tanto nuestro servidor de datos mockup como nuestro TanStack
 
 Nuestra mockup api estará en la url http://localhost:3001
