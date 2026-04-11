@@ -16,6 +16,5 @@ export interface Review {
 }
 
 export interface GetHouseListOptions {
-  cache?: RequestCache;
   search?: string;
 }

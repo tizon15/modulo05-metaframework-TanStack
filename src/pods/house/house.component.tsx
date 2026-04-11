@@ -1,12 +1,11 @@
 'use client';
+import { useRouter } from '@tanstack/react-router';
+import { Image } from '@unpic/react';
 import React from 'react';
-import { useRouter } from 'next/navigation';
-import Image from 'next/image';
-import { routeConstants } from '#core/constants';
 import * as api from './api';
-import * as viewModel from './house.vm';
-import classes from './house.module.css';
 import { mapHouseFromVmToApi } from './house.mappers';
+import classes from './house.module.css';
+import * as viewModel from './house.vm';
 
 interface Props {
   house: viewModel.House;
@@ -22,8 +21,8 @@ export const House: React.FC<Props> = (props) => {
         ...house,
         isBooked: !house.isBooked,
       });
-      await api.bookHouse(apiHouse);
-      router.push(routeConstants.root);
+      await api.bookHouse({ data: apiHouse });
+      router.navigate({ to: '/houses', search: { filter: '' } });
     } catch (error) {
       console.error({ error });
     }
@@ -35,6 +34,7 @@ export const House: React.FC<Props> = (props) => {
         <h2 className={classes.name}>{house.name}</h2>
         <h2 className={classes.price}>{house.price}€/noche</h2>
         <Image
+          key={house.id}
           className={classes.image}
           alt={house.name}
           src={house.image}

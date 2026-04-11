@@ -1,18 +1,17 @@
-import { routeConstants } from '#core/constants';
-import Link from 'next/link';
+import { Link } from '@tanstack/react-router';
 import React from 'react';
-import { House } from '../house-list.vm';
+import { House } from '#pods/house-list/house-list.vm';
 import classes from './house-item.module.css';
-import Image from 'next/image';
+import { Image } from '@unpic/react';
+
 interface Props {
   house: House;
 }
 
 export const HouseItem: React.FC<Props> = (props) => {
   const { house } = props;
-
   return (
-    <Link href={routeConstants.house(house.id)} className={classes.root}>
+    <Link to="/houses/$id" params={{ id: house.id }} className={classes.root}>
       <h2 className={classes.title}>
         {house.isBooked ? (
           <span className="material-icon" style={{ color: '#d32f2f' }}>
@@ -29,8 +28,8 @@ export const HouseItem: React.FC<Props> = (props) => {
         className={classes.image}
         src={house.image}
         alt={house.name}
-        height={200}
         width={350}
+        height={200}
       />
     </Link>
   );
